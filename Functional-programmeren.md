@@ -137,13 +137,48 @@ const d = [1, 2, 3].concat(a);
 // bron: https://opensource.com/article/17/6/functional-javascript
 ```
 
-### Function composition
+## Function composition
 Functies worden van rechts naar links toegepast.
 -	 (f ∘ g)(x) = f(g(x)).
 -	g wordt uitgevoerd, gevolgd door f
 -	**libraries** zoals **Ramda** en **lodash** bieden een manier om functies samen te stellen in een soort van wiskundige manier. Hierdoor hoeft je geen geretourneerde waarde van de ene functie naar de andere functie door te geven.
 
-### Higher-order functions
+## First-class functions
+Een functie van de eerste klasse kan een argument zijn voor een andere functie, het kan worden toegewezen aan een variabele, in het algemeen kan het net als elk ander object worden behandeld.
+
+### Voorbeelden first-class
+functie toegewezen aan variabelen
+```JavaScript
+const sayHi = () => {
+    return 'Hi ';
+}
+console.log(sayHi()); // Outputs: Hi
+```
+
+Functies in JS kunnen als argumenten aan een functie worden doorgegeven:
+```JavaScript
+const sayHiToSomeone = (callback, name) => {
+    return callback() + ' ' + name;
+}
+console.log(sayHiToSomeone(sayHi, 'Max')); // Outputs: Hi Max
+```
+
+Functies in JS kunnen worden geretourneerd vanuit een functie:
+```JavaScript
+const greeterConstructor = greeting => {
+    return country => {
+        return greeting + ' ' + country;
+    }
+}
+const engGreeter = greeterConstructor('Welcome to ');
+console.log(engGreeter('England.')); // Outputs: Welcome to England.
+const gerGreeter = greeterConstructor('Welkom Bij ');
+console.log(gerGreeter('Duits.')) // Outputs: Welkom Bij Duits.
+```
+
+bron: https://maddevs.io/blog/functional-programming-principles-in-javascript/  
+
+## Higher-order functions
 Functies kunnen net zoals variabelen worden toegewezen zoals:
 -	strings of arrays
 -	doorgegeven als parameters aan andere functies
