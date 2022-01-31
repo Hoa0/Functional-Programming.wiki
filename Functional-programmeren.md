@@ -1,26 +1,43 @@
 # Wat is functioneel programmeren?
-Functioneel programmeren is een programmeerparadigma waarbij onveranderbaar heiden (Immutability) en staatloosheid begrippen worden gebruikt. Het paradigma volgt het declaratieve patroon dat zich richt op wat je van de computer wilt, zonder te specificeren hoe het programma het resultaat moet bereiken. Het belangrijkste onderdeel in FP is het schrijven van functies. Je gaat dan functies schrijven die gegevens opnemen als “invoer”, vervolgens worden deze gegevens berekend en geretourneerd door een functie als “uitvoer”. De voordelen hiervan zijn is dat je code structuur leesbaar, herbruikbaar en draagbaar zijn.
+Functioneel programmeren is een paradigma waarbij onveranderlijkheid (Immutability) en staatloosheid begrippen worden gebruikt. Het paradigma volgt het declaratieve patroon dat zich richt op wat je van de computer wilt, zonder te specificeren hoe het programma het resultaat moet bereiken. Het belangrijkste onderdeel in FP is het schrijven van functies. Je gaat dan functies schrijven die gegevens opnemen als “invoer”, vervolgens worden deze gegevens berekend en geretourneerd door een functie als “uitvoer”.  Het is uitsteken geschikt voor gegevensverwerking, gelijktijdigheid, kritisch en serverloze systemen. 
+
+### Waarom is FP belangrijk? 
+* Code structuur is leesbaar
+* Code is herbruikbaar
+* Code is draagbaar
+* Code is snel en eenvoudig te coderen
+* Het is kort, testbaar, maakt gelijktijdigheid mogelijk en krachtig.
+
 
 ## Pure functies
-In FP wordt er onderscheid gemaakt tussen pure en onzuivere functies. 
-
-Bij Pure functies moeten de volgende eigenschappen aan voldoen:
+In FP wordt er onderscheid gemaakt tussen pure en onzuivere functies.Bij Pure functies moeten de volgende eigenschappen aan voldoen:
 -	Referentiele transparantie: hierbij geeft de functie altijd dezelfde retourwaarde voor dezelfde argumenten terug. Dit houdt in dat de functie niet afhankelijk kan zijn van een veranderlijke toestand.
--	Bijwerkingen vrij (side-effect free): In deze functie kan je geen bijwerkingen veroorzaken. Dit zorgt ervoor dat je minder fouten kan maken, doordat je het niet zomaar kan wijzigen of het opnieuw toewijzen aan een variabelen.
+-	Bijwerkingen vrij (side-effect): In deze functie kan je geen bijwerkingen veroorzaken. Dit zorgt ervoor dat je minder fouten kan maken, doordat je het niet zomaar kan wijzigen of het opnieuw toewijzen aan een variabelen.
 
-### Voorbeeld: pure functie
-In dit voorbeeld zie je dat de retourwaarde altijd dezelfde uitvoer voor dezelfde invoer teruggeeft. Hierdoor veroorzaak je geen bijwerkingen.
-```JavaScript
-function multiply(a, b) {
-return a * b;
-}
-```
 #### Voordelen van pure functies
 -	Makkelijk om te debuggen, omdat ze niet afhankelijk zijn van een opnieuw toegewezen variabelen.
 -	De retourwaarde kan in de cache of in het “geheugen” worden opgeslagen. Hierdoor kan je de code hergebruiken.
 -	Ze zijn gemakkelijker te testen omdat er geen afhankelijkheden zijn (zoals logging, Ajax, database, enz.) 
 
-### Voorbeeld: onzuivere functies
+### Voorbeeld pure functie
+Hieronder wordt een voorbeeld weergegeven van een pure functie. Waarbij je twee getallen doorgeeft, die vervolgens geretourneerd worden als twee opgetelde getallen. Het doet niets buiten de functie en het heeft geen waarden die de geretourneerde waarde binnen de functie veranderen.
+
+```JavaScript
+const add = (a, b) => a + b;
+
+}
+```
+
+## Voorbeeld onzuivere functies
+### Voorbeeld onzuivere functie 1:
+De variabele ‘x’ staat buiten de functie van ‘setX’, waardoor het niet meer puur is en side-effect veroorzaakt.
+```JavaScript
+let x;
+const setX = val => x = val;
+}
+```
+
+### Voorbeeld onzuivere functie 2:
 De functie “canRide” is afhankelijk van de gedefinieerde “heightRequirement” variabelen.
 Een gedefinieerde variabele maakt een functie niet gelijk onzuiver. Maar veranderlijke variabelen wel, doordat je het opnieuw kan toewijzen. Zoals in regel 1, zie je dat “heightRequirement” met let is gedeclareerd. De vermenigvuldigingsfunctie is onzuiver omdat het een bijwerking (side-effect) veroorzaakt door in te loggen op de console.
 ```JavaScript
@@ -80,7 +97,27 @@ const o4 = Object.freeze({ foo: 'never going to change me' });
 // o4 = { message: "ain't gonna happen, sorry" }; // Error
 ```
 
-#### Immutability 
+## Immutability 
+Onveranderlijkheid (Immutability) betekent dat gegevens niet kan worden gewijzigd nadat het is gedefinieerd. In JS zijn primitieve waarden onveranderlijkheid (Immutability), dit omvat getallen, booleans, strings etc. 
+
+Om objecten onveranderlijk (Immutability) te maken, moeten we ze bevriezen.
+- De methode Object.freeze() bevriest een object. Daarmee kan je in deze methode niets meer worden aan toegevoegd of verwijderen uit de propertysets  
+
+## Voorbeeld bevriezing level
+De bovenstaande functie hieronder doorloopt elk niveau van een object en roept Object.freeze erop aan. Dit betekent dat het hele geneste object onveranderlijk is.
+```JavaScript
+const deepFreeze = (obj) => {
+  for (let prop of Object.keys(obj)) {
+    if (typeof obj[prop] === 'object') {
+      Object.freeze(obj[prop]);
+      deepFreeze(obj[prop]);
+    }
+  }
+}
+
+// bron: https://levelup.gitconnected.com/functional-programming-concepts-in-javascript-87a2d28bd2dd
+```
+
 Onveranderlijkheid heeft betrekking op alle datastructuren, onder anderen arrays, maps en sets. Dat betekent dat je geen mutatormethoden, zoals array.prototype.push kunnen aanroepen, de bestaande array zal dan wijzigen.
 -	De oplossing hiervoor is door een nieuwe array, map of set terug te sturen met de gewenste wijzigingen.
 ```JavaScript
@@ -97,41 +134,9 @@ const c = a.slice(0, -1);
 // Instead of: a.unshift(1, 2, 3);
 const d = [1, 2, 3].concat(a);
 
-// Instead of: a.shift();
-const e = a.slice(1);
-
-// Instead of: a.sort(myCompareFunction);
-const f = R.sort(myCompareFunction, a); // R = Ramda
-
-// Instead of: a.reverse();
-const g = R.reverse(a); // R = Ramda
-
-const map = new Map([
-  [1, 'one'],
-  [2, 'two'],
-  [3, 'three']
-]);
-
-// Instead of: map.set(4, 'four');
-const map2 = new Map([...map, [4, 'four']]);
-
-// Instead of: map.delete(1);
-const map3 = new Map([...map].filter(([key]) => key !== 1));
-
-// Instead of: map.clear();
-const map4 = new Map();
-
-const set = new Set(['A', 'B', 'C']);
-
-// Instead of: set.add('D');
-const set2 = new Set([...set, 'D']);
-
-// Instead of: set.delete('B');
-const set3 = new Set([...set].filter(key => key !== 'B'));
-
-// Instead of: set.clear();
-const set4 = new Set();
+// bron: https://opensource.com/article/17/6/functional-javascript
 ```
+
 ### Function composition
 Functies worden van rechts naar links toegepast.
 -	 (f ∘ g)(x) = f(g(x)).
