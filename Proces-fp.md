@@ -1,4 +1,4 @@
-Logboek functional programming
+## Logboek functional programming
 
 Maandag 18 oktober 2021,
 - introductie vak
